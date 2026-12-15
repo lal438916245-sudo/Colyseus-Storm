@@ -20,16 +20,17 @@
 
 已在 Windows / Python 3.13 / Node.js 24、Colyseus 0.14.13 MMO Demo 上本地验证。需要本机 MongoDB（127.0.0.1:27017），以及游戏服务端目录中已安装的 Node 依赖。脚本不启动或停止 MongoDB 服务。
 
-在本仓库目录运行；统一游戏测试平台的现有虚拟环境可直接复用：
+在本仓库目录运行（也可复用统一测试平台的独立虚拟环境）：
 
 ```powershell
-$py = 'F:\测试平台\platform\.venv-locust\Scripts\python.exe'
+python -m venv .venv
+$py = '.\.venv\Scripts\python.exe'
 & $py -m pip install -r requirements.txt
-$env:STORM_SERVER_ROOT = 'F:\Colyseus_SDET_Project\colyseus-unity-demo\colyseus-game-client\Server'
-$env:STORM_NODE = 'F:\Colyseus_SDET_Project\Node\node.exe'
+$env:STORM_SERVER_ROOT = '<path-to-colyseus-mmo-demo>\Server'
+$env:STORM_NODE = 'node'  # 或指定本地 node.exe 路径
 ```
 
-其他机器请替换路径。未使用平台时，可用 `python -m venv .venv` 创建环境并安装同一份 requirements；Linux 可设置 `STORM_NODE=node`。服务端需保留本 Demo 的认证、房间、数据库结构和对应 Schema 包；这不是任意 Colyseus 游戏的零配置适配器。
+请按本机实际路径替换 `STORM_SERVER_ROOT`；Linux / macOS 下 `STORM_NODE` 直接使用系统 `node` 即可。服务端需保留本 Demo 的认证、房间、数据库结构和对应 Schema 包；这不是任意 Colyseus 游戏的零配置适配器。
 
 ## 一键执行
 
